@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selamlaşma ve Nezaket — Türkçe Öğreniyorum</title>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       max-width: 780px;
@@ -18,8 +21,9 @@
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
-      padding: 20px;
+      padding: 8px 20px;
       margin-bottom: 16px;
+      overflow: hidden;
     }
     .back {
       display: inline-block;
@@ -31,12 +35,24 @@
     .row {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      padding: 10px 0;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding: 14px 0;
       border-bottom: 1px solid #f3f4f6;
     }
     .row:last-child { border-bottom: none; }
-    .en { color: #6b7280; }
+    .tr {
+      font-weight: 700;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .en {
+      color: #6b7280;
+      text-align: right;
+      margin-left: auto;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
 <body>
@@ -45,13 +61,13 @@
   <p>Günlük sohbete başlarken ve teşekkür ederken kullanabileceğin temel ifadeler.</p>
 
   <div class="card">
-    <div class="row"><strong>Merhaba!</strong><span class="en">Hello!</span></div>
-    <div class="row"><strong>Günaydın.</strong><span class="en">Good morning.</span></div>
-    <div class="row"><strong>İyi akşamlar.</strong><span class="en">Good evening.</span></div>
-    <div class="row"><strong>Nasılsın? / Nasılsınız?</strong><span class="en">How are you?</span></div>
-    <div class="row"><strong>Teşekkür ederim.</strong><span class="en">Thank you.</span></div>
-    <div class="row"><strong>Rica ederim.</strong><span class="en">You're welcome.</span></div>
-    <div class="row"><strong>Görüşürüz.</strong><span class="en">See you.</span></div>
+    <div class="row"><span class="tr">Merhaba!</span><span class="en">Hello!</span></div>
+    <div class="row"><span class="tr">Günaydın.</span><span class="en">Good morning.</span></div>
+    <div class="row"><span class="tr">İyi akşamlar.</span><span class="en">Good evening.</span></div>
+    <div class="row"><span class="tr">Nasılsın? / Nasılsınız?</span><span class="en">How are you?</span></div>
+    <div class="row"><span class="tr">Teşekkür ederim.</span><span class="en">Thank you.</span></div>
+    <div class="row"><span class="tr">Rica ederim.</span><span class="en">You're welcome.</span></div>
+    <div class="row"><span class="tr">Görüşürüz.</span><span class="en">See you.</span></div>
   </div>
 </body>
 </html>
