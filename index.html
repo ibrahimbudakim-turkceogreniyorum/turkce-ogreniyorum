@@ -153,6 +153,15 @@
         translation.textContent = lesson.example[language === "tr" ? "en" : "tr"];
         example.append(phrase, translation);
         article.append(top, title, description, example);
+        if (lesson.url) {
+  const link = document.createElement("a");
+  link.href = lesson.url;
+  link.textContent = language === "tr" ? "Derse git →" : "Open lesson →";
+  link.style.display = "inline-block";
+  link.style.marginTop = "10px";
+  link.style.fontWeight = "600";
+  article.append(link);
+}
         cardsElement.append(article);
       });
       const count = document.querySelector("#result-count");
