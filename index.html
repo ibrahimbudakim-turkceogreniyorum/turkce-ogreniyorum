@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Türkçe öğrenmek için kelime, dil bilgisi ve günlük konuşma kartları.">
+  <title>Türkçe Öğreniyorum — Öğrenme kartları</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --muted: #68746d;
+      --green: #176b4a;
+      --green-dark: #10563b;
+      --paper: #f6f7f2;
+      --card: #fff;
+      --line: #e5e9e1;
+      --mint: #e8f3ec;
+      --orange: #f1a65a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input { font: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+    .brand { display: flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--green); font-size: 19px; }
+    .lang-switch { display: inline-flex; gap: 3px; padding: 4px; background: #e9ece6; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; color: var(--muted); padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 700; }
+    .lang-switch button[aria-pressed="true"] { background: white; color: var(--green-dark); box-shadow: 0 1px 3px #15251c1a; }
+    .hero { position: relative; overflow: hidden; margin: 25px 0 34px; padding: clamp(30px, 6vw, 65px); border-radius: 27px; color: white; background: var(--green); }
+    .hero::after { content: "ğ"; position: absolute; right: 7%; top: -54px; color: #ffffff10; font-size: clamp(210px, 30vw, 360px); line-height: 1; font-weight: 800; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 660px; }
+    .eyebrow { margin: 0 0 16px; color: #cce6d5; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(36px, 6vw, 64px); line-height: 1.04; letter-spacing: -.055em; }
+    .hero-copy { margin: 18px 0 0; max-width: 510px; color: #e1eee5; font-size: 16px; line-height: 1.65; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: 24px; letter-spacing: -.04em; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .search-wrap { position: relative; width: min(100%, 340px); }
+    .search-icon { position: absolute; top: 50%; left: 14px; width: 18px; height: 18px; transform: translateY(-50%); color: #7d8981; pointer-events: none; }
+    #search { width: 100%; padding: 13px 15px 13px 42px; border: 1px solid var(--line); border-radius: 12px; outline: none; color: var(--ink); background: white; }
+    #search:focus { border-color: var(--green); box-shadow: 0 0 0 3px #176b4a20; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 55px; }
+    .card { min-height: 245px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); transition: transform .18s ease, box-shadow .18s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #15251c0d; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--mint); font-size: 21px; }
+    .card-category { padding: 6px 9px; border-radius: 999px; color: var(--green-dark); background: var(--mint); font-size: 11px; font-weight: 750; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.03em; }
+    .card p { min-height: 44px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .example { display: flex; justify-content: space-between; gap: 8px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
+    .example strong { color: var(--green-dark); }
+    .example span { color: var(--muted); text-align: right; }
+    .empty { grid-column: 1 / -1; padding: 35px 20px; color: var(--muted); text-align: center; border: 1px dashed #cbd4ca; border-radius: 16px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .page { width: min(100% - 28px, 1120px); } header { padding: 17px 0; } .hero { margin-top: 18px; border-radius: 20px; } .grid { grid-template-columns: 1fr; gap: 12px; } .card { min-height: 0; } .toolbar { align-items: stretch; } .search-wrap { width: 100%; } footer { flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#top" aria-label="Türkçe Öğreniyorum ana sayfa">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>Türkçe Öğreniyorum</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Dil">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow" data-tr="Her gün biraz Türkçe" data-en="A little Turkish every day">Her gün biraz Türkçe</p>
+          <h1 id="hero-title" data-tr="Türkçeni keşfet." data-en="Discover your Turkish.">Türkçeni keşfet.</h1>
+          <p class="hero-copy" data-tr="Temel kelimelerden günlük konuşmalara, öğrenme yolculuğuna küçük kartlarla başla." data-en="From essential words to everyday conversation, start your learning journey one little card at a time.">Temel kelimelerden günlük konuşmalara, öğrenme yolculuğuna küçük kartlarla başla.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cards-heading">
+        <div class="toolbar">
+          <div class="section-heading">
+            <h2 id="cards-heading" data-tr="Öğrenme kartları" data-en="Learning cards">Öğrenme kartları</h2>
+            <p id="result-count" aria-live="polite"></p>
+          </div>
+          <label class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="search" type="search" autocomplete="off" placeholder="Kartlarda ara..." aria-label="Kartlarda ara">
+          </label>
+        </div>
+        <div class="grid" id="cards" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Türkçe Öğreniyorum</span>
+      <span data-tr="Merak et. Öğren. Konuş." data-en="Be curious. Learn. Speak.">Merak et. Öğren. Konuş.</span>
+    </footer>
+  </div>
+
+  <script>
+    const lessons = [
+      { icon: "👋", category: { tr: "Günlük ifadeler", en: "Everyday phrases" }, title: { tr: "Selamlaşma", en: "Greetings" }, description: { tr: "Merhaba, nasılsın? diyerek sohbete başla.", en: "Start a conversation with hello and how are you?" }, example: { tr: "Merhaba!", en: "Hello!" }, keywords: "hello hi greeting merhaba selam nasılsın" },
+      { icon: "🔤", category: { tr: "Telaffuz", en: "Pronunciation" }, title: { tr: "Türkçe alfabesi", en: "Turkish alphabet" }, description: { tr: "Türkçedeki 29 harfi ve kendine özgü sesleri tanı.", en: "Meet the 29 letters of Turkish and their unique sounds." }, example: { tr: "Ç, Ş, Ğ, İ, ı, Ö, Ü", en: "Special letters" }, keywords: "alphabet letters pronunciation alfabe harf telaffuz" },
+      { icon: "🧑", category: { tr: "Temel bilgiler", en: "The basics" }, title: { tr: "Kişi zamirleri", en: "Personal pronouns" }, description: { tr: "Ben, sen, o ve diğer kişi zamirlerini öğren.", en: "Learn ben, sen, o and the other personal pronouns." }, example: { tr: "Ben öğrenciyim.", en: "I am a student." }, keywords: "pronoun person ben sen o biz siz onlar zamir" },
+      { icon: "🔢", category: { tr: "Kelimeler", en: "Vocabulary" }, title: { tr: "Sayılar 1–10", en: "Numbers 1–10" }, description: { tr: "Birden ona kadar say ve sayılarını günlük hayatta kullan.", en: "Count from one to ten and use numbers in everyday life." }, example: { tr: "bir, iki, üç", en: "one, two, three" }, keywords: "numbers count sayı sayılar bir iki üç dört beş" },
+      { icon: "🧩", category: { tr: "Dil bilgisi", en: "Grammar" }, title: { tr: "Ünlü uyumu", en: "Vowel harmony" }, description: { tr: "Türkçe eklerin kelimelere nasıl uyum sağladığını keşfet.", en: "Discover how Turkish suffixes adapt to the words they join." }, example: { tr: "evler · kitaplar", en: "houses · books" }, keywords: "grammar vowels suffix harmony dil bilgisi ünlü uyumu ek" },
+      { icon: "☕", category: { tr: "Günlük ifadeler", en: "Everyday phrases" }, title: { tr: "Kafede sipariş", en: "Ordering at a café" }, description: { tr: "Bir şey rica ederken kullanabileceğin nazik kalıplar.", en: "Polite phrases you can use when ordering something." }, example: { tr: "Bir çay alabilir miyim?", en: "Could I have a tea?" }, keywords: "cafe coffee tea order please kafede sipariş çay kahve" }
+    ];
+
+    let language = "tr";
+    const cardsElement = document.querySelector("#cards");
+    const searchInput = document.querySelector("#search");
+
+    function normalize(text) {
+      return text.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderCards() {
+      const query = normalize(searchInput.value.trim());
+      const visibleLessons = lessons.filter((lesson) =>
+        normalize(Object.values(lesson.title).join(" ") + " " + Object.values(lesson.description).join(" ") + " " + Object.values(lesson.category).join(" ") + " " + lesson.keywords).includes(query)
+      );
+      cardsElement.replaceChildren();
+      visibleLessons.forEach((lesson) => {
+        const article = document.createElement("article");
+        article.className = "card";
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const icon = document.createElement("span");
+        icon.className = "card-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = lesson.icon;
+        const category = document.createElement("span");
+        category.className = "card-category";
+        category.textContent = lesson.category[language];
+        top.append(icon, category);
+        const title = document.createElement("h3");
+        title.textContent = lesson.title[language];
+        const description = document.createElement("p");
+        description.textContent = lesson.description[language];
+        const example = document.createElement("div");
+        example.className = "example";
+        const phrase = document.createElement("strong");
+        phrase.textContent = lesson.example[language];
+        const translation = document.createElement("span");
+        translation.textContent = lesson.example[language === "tr" ? "en" : "tr"];
+        example.append(phrase, translation);
+        article.append(top, title, description, example);
+        cardsElement.append(article);
+      });
+      const count = document.querySelector("#result-count");
+      count.textContent = language === "tr"
+        ? `${visibleLessons.length} kart gösteriliyor`
+        : `Showing ${visibleLessons.length} cards`;
+      if (visibleLessons.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = language === "tr" ? "Aramanla eşleşen kart bulunamadı." : "No cards match your search.";
+        cardsElement.append(empty);
+      }
+    }
+
+    function setLanguage(nextLanguage) {
+      language = nextLanguage;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-tr][data-en]").forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+      });
+      searchInput.placeholder = language === "tr" ? "Kartlarda ara..." : "Search cards...";
+      searchInput.setAttribute("aria-label", language === "tr" ? "Kartlarda ara" : "Search cards");
+      document.title = language === "tr" ? "Türkçe Öğreniyorum — Öğrenme kartları" : "Learn Turkish — Learning cards";
+      renderCards();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+    searchInput.addEventListener("input", renderCards);
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    renderCards();
+  </script>
+</body>
+</html>
