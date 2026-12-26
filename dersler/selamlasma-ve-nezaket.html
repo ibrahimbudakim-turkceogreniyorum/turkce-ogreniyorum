@@ -1,73 +1,290 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Learn Turkish greetings and politeness with audio pronunciation, self-paced practice, and a mini quiz.">
   <title>Selamlaşma ve Nezaket — Türkçe Öğreniyorum</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --muted: #68746d;
+      --green: #176b4a;
+      --green-dark: #10563b;
+      --paper: #f6f7f2;
+      --card: #ffffff;
+      --line: #e5e9e1;
+      --mint: #e8f3ec;
+      --warn: #b45309;
+      --ok: #047857;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1f2937;
-      background: #f9fafb;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 8px 20px;
-      margin-bottom: 16px;
-      overflow: hidden;
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
     }
-    .back {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #047857;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .row {
+
+    .topbar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
-      gap: 12px 24px;
-      padding: 14px 0;
-      border-bottom: 1px solid #f3f4f6;
     }
-    .row:last-child { border-bottom: none; }
-    .tr {
+
+    .back-link {
+      color: var(--green-dark);
+      text-decoration: none;
       font-weight: 700;
-      min-width: 0;
-      overflow-wrap: anywhere;
     }
-    .en {
-      color: #6b7280;
-      text-align: right;
-      margin-left: auto;
-      overflow-wrap: anywhere;
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 3px;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(26px, 5vw, 34px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .box h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .method-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .phrases {
+      display: grid;
+      gap: 12px;
+    }
+
+    .phrase-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tr-line {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .en-line {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-audio {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .quiz-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .quiz-item:first-of-type {
+      border-top: 0;
+      padding-top: 4px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .ok { color: var(--ok); }
+    .err { color: var(--warn); }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-note {
+      font-size: 14px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <a class="back" href="../index.html">← Kartlara dön</a>
-  <h1>Selamlaşma ve Nezaket</h1>
-  <p>Günlük sohbete başlarken ve teşekkür ederken kullanabileceğin temel ifadeler.</p>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-link" href="../index.html" id="backLink">← Ana sayfa</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
 
-  <div class="card">
-    <div class="row"><span class="tr">Merhaba!</span><span class="en">Hello!</span></div>
-    <div class="row"><span class="tr">Günaydın.</span><span class="en">Good morning.</span></div>
-    <div class="row"><span class="tr">İyi akşamlar.</span><span class="en">Good evening.</span></div>
-    <div class="row"><span class="tr">Nasılsın? / Nasılsınız?</span><span class="en">How are you?</span></div>
-    <div class="row"><span class="tr">Teşekkür ederim.</span><span class="en">Thank you.</span></div>
-    <div class="row"><span class="tr">Rica ederim.</span><span class="en">You're welcome.</span></div>
-    <div class="row"><span class="tr">Görüşürüz.</span><span class="en">See you.</span></div>
+    <section class="hero">
+      <div id="lessonTag">Adım 1 · Lesson 1</div>
+      <h1 id="lessonTitle">Selamlaşma ve Nezaket</h1>
+      <p id="lessonSub">Önce dinle, sonra yüksek sesle tekrarla. Defter tutmaya gerek yok.</p>
+    </section>
+
+    <section class="box">
+      <h2 id="methodTitle">Nasıl Öğreneceğiz?</h2>
+      <ul class="method-list" id="methodList">
+        <li>Defter tutma veya tablo doldurma zorunluluğu yok.</li>
+        <li>Her kalıbın yanındaki <strong>Dinle</strong> düğmesine basıp telaffuzu duy.</li>
+        <li>Aynı cümleyi yüksek sesle tekrarla ve alttaki 3 soruyu çöz.</li>
+      </ul>
+    </section>
+
+    <section class="phrases" id="phraseList"></section>
+
+    <section class="box" style="margin-top:18px;">
+      <h2 id="quizTitle">Kendini kontrol et (3 soru)</h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div class="footer-actions">
+      <div>
+        <button type="button" class="btn btn-outline" id="completeBtn">✓ Dersi tamamladım</button>
+        <span class="status-note" id="statusNote"></span>
+      </div>
+      <div class="footer-nav">
+        <a class="btn btn-outline" href="../index.html" id="homeBtn">Rotaya dön</a>
+        <a class="btn btn-primary" href="alfabe-ve-sesler.html" id="nextBtn">Adım 2: Alfabe →</a>
+      </div>
+    </div>
   </div>
-</body>
-</html>
+
+  <script>
+    const phrases = [
+      { tr: "Merhaba", en: "Hello", noteTr: "Günlük selamlaşma", noteEn: "Everyday greeting" },
+      { tr: "Nasılsın?", en: "How are you? (informal)", noteTr: "Arkadaşa veya yaşıtına", noteEn: "To a friend or peer" },
+      { tr: "İyiyim, teşekkür ederim.", en: "I'm good, thank you.", noteTr: "Kibar yanıt", noteEn: "Polite reply" },
+      { tr: "Günaydın", en: "Good morning", noteTr: "Sabah saatlerinde", noteEn: "In the morning" },
+      { tr: "Memnun oldum.", en: "Nice to meet you.", noteTr: "İlk tanışmada", noteEn: "First meeting" },
+      { tr: "Görüşürüz.", en: "See you.", noteTr: "Vedalaşırken", noteEn: "Saying goodbye" }
+    ];
+
+    const quiz = [
+      {
+        qTr: "1. 'Hello' Türkçede en yaygın nasıl söylenir?",
+        qEn: "1. How do you most commonly say 'Hello' in Turkish?",
+        options: ["Merhaba", "Görüşürüz", "Günaydın"],
+        answer: "Merhaba"
+      },
+      {
+        qTr: "2. 'Nice to meet you' karşılığı hangisidir?",
+        qEn: "2. Which phrase means 'Nice to meet you'?",
+        options: ["Nasılsın?", "Memnun oldum.", "İyiyim"],
+        answer: "Memnun oldum."
+      },
+      {
+        qTr: "3. Sabah selamlaşması hang
