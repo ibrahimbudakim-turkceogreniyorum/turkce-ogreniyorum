@@ -1,1 +1,501 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe8">
+  <meta name="description" content="Türkçe Öğreniyorum Adım 1: Sesli ve yeşil vurgulu sıralı okuma ile selamlaşma ve nezaket kalıpları.">
+  <title>Adım 1 · Selamlaşma ve Nezaket — Türkçe Öğreniyorum</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5efe8;
+      --surface: #fbf7f2;
+      --ink: #2b241f;
+      --muted: #6f6259;
+      --accent: #c87d63;
+      --green: #176b4a;
+      --green-soft: #e4f4ec;
+      --line: #e6dcd2;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f8f3ed 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .hero {
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero .eyebrow { opacity: 0.9; font-size: 14px; font-weight: 700; }
+    .hero h1 { margin: 6px 0 6px; font-size: clamp(26px, 4.5vw, 38px); }
+    .hero p { margin: 0; opacity: 0.95; }
+
+    .box, .sequence-bar, .card, .quiz {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .sequence-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 10px 24px rgba(43, 36, 31, 0.08);
+    }
+
+    .sequence-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .status {
+      font-size: 14px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .cards { display: grid; gap: 12px; }
+
+    .card {
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.is-playing {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 107, 74, 0.16);
+    }
+
+    .tr-phrase {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-right: 2px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .word-token.is-word-active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .en-phrase { color: var(--muted); font-size: 15px; }
+
+    .q-item { margin-bottom: 14px; }
+    .q-item p { margin: 0 0 8px; font-weight: 700; }
+    .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-feedback { font-size: 14px; font-weight: 700; margin-top: 6px; min-height: 20px; }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .nav-link.next {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Ana sayfa</a>
+      <div class="lang-switch" role="group" aria-label="Dil">
+        <button type="button" id="btnTR" aria-pressed="true">TR</button>
+        <button type="button" id="btnEN" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Adım 1 · Lesson 1</div>
+      <h1>Selamlaşma ve Nezaket</h1>
+      <p>Önce dinle, sonra yüksek sesle tekrarla. Defter tutmaya gerek yok.</p>
+    </section>
+
+    <section class="box">
+      <h2 style="margin:0 0 8px;font-size:19px;">Nasıl Öğreneceğiz?</h2>
+      <ul style="margin:0;padding-left:20px;">
+        <li><strong>Sıralı Oku</strong> düğmesine basınca tüm kalıplar sırayla ve yeşil vurgulu okunur.</li>
+        <li>İstersen tek bir karttaki <strong>Dinle</strong> düğmesiyle o kalıbı ayrıca tekrarlayabilirsin.</li>
+        <li>Aynı cümleyi yüksek sesle tekrarla ve alttaki 3 soruyu çöz.</li>
+      </ul>
+    </section>
+
+    <section class="sequence-bar" aria-label="Sıralı okuma kontrolü">
+      <div class="sequence-controls">
+        <button type="button" class="btn primary" id="playSequenceBtn">▶ Sıralı Oku</button>
+        <button type="button" class="btn danger" id="stopSequenceBtn">⏹ Durdur</button>
+      </div>
+      <div class="status" id="sequenceStatus">Hazır · 6 kalıp</div>
+    </section>
+
+    <section class="cards" id="cardsContainer"></section>
+
+    <section class="quiz">
+      <h2 style="margin:0 0 12px;font-size:19px;">Kendini kontrol et (3 soru)</h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div class="footer-nav">
+      <button type="button" class="btn" id="completeBtn">✓ Dersi tamamladım</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="nav-link" href="../index.html">Rotaya dön</a>
+        <a class="nav-link next" href="alfabe-ve-sesler.html">Adım 2: Alfabe →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHRASES = [
+      { tr: "Merhaba", en: "Hello" },
+      { tr: "Günaydın", en: "Good morning" },
+      { tr: "İyi akşamlar", en: "Good evening" },
+      { tr: "Nasılsınız?", en: "How are you? (polite/plural)" },
+      { tr: "Teşekkür ederim", en: "Thank you" },
+      { tr: "Görüşürüz", en: "See you" }
+    ];
+
+    const QUIZ = [
+      {
+        qTr: "1. Sabah karşılaşınca hangisi söylenir?",
+        qEn: "1. Which greeting fits in the morning?",
+        options: ["Günaydın", "İyi geceler", "Hoşça kal"],
+        answer: "Günaydın"
+      },
+      {
+        qTr: "2. 'Thank you' karşılığı hangisidir?",
+        qEn: "2. Which phrase means 'Thank you'?",
+        options: ["Merhaba", "Teşekkür ederim", "Görüşürüz"],
+        answer: "Teşekkür ederim"
+      },
+      {
+        qTr: "3. Ayrılırken hangisi kullanılır?",
+        qEn: "3. Which phrase is used when parting?",
+        options: ["Görüşürüz", "Günaydın", "Nasılsınız?"],
+        answer: "Görüşürüz"
+      }
+    ];
+
+    const cardsContainer = document.querySelector("#cardsContainer");
+    const quizContainer = document.querySelector("#quizContainer");
+    const statusEl = document.querySelector("#sequenceStatus");
+    const playSeqBtn = document.querySelector("#playSequenceBtn");
+    const stopSeqBtn = document.querySelector("#stopSequenceBtn");
+
+    let currentLang = "tr";
+    let sequenceActive = false;
+    let sequenceToken = 0;
+
+    function pickTurkishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => (v.lang || "").toLowerCase().startsWith("tr")) || null;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll(".card.is-playing").forEach(el => el.classList.remove("is-playing"));
+      document.querySelectorAll(".word-token.is-word-active").forEach(el => el.classList.remove("is-word-active"));
+    }
+
+    function highlightWord(cardIndex, charIndex, length) {
+      const card = cardsContainer.querySelector(`.card[data-index="${cardIndex}"]`);
+      if (!card) return;
+      const tokens = [...card.querySelectorAll(".word-token")];
+      tokens.forEach(t => t.classList.remove("is-word-active"));
+
+      if (typeof charIndex === "number" && charIndex >= 0) {
+        let cursor = 0;
+        for (const t of tokens) {
+          const text = t.textContent || "";
+          const start = cursor;
+          const end = start + text.length;
+          if (charIndex >= start && charIndex < end) {
+            t.classList.add("is-word-active");
+            return;
+          }
+          cursor = end + 1;
+        }
+      }
+      if (tokens[0] && length === 0) tokens[0].classList.add("is-word-active");
+    }
+
+    function speakPhrase(index, token, onDone) {
+      const item = PHRASES[index];
+      clearHighlights();
+      const card = cardsContainer.querySelector(`.card[data-index="${index}"]`);
+      if (card) {
+        card.classList.add("is-playing");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      statusEl.textContent = `Okunuyor: ${index + 1} / ${PHRASES.length} · ${item.tr}`;
+
+      if (!("speechSynthesis" in window)) {
+        statusEl.textContent = "Tarayıcı ses sentezi desteklemiyor.";
+        setTimeout(() => { if (token === sequenceToken) onDone(); }, 900);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.tr);
+      utter.lang = "tr-TR";
+      utter.rate = 0.92;
+      const trVoice = pickTurkishVoice();
+      if (trVoice) utter.voice = trVoice;
+
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (token === sequenceToken) onDone();
+      };
+
+      utter.onboundary = (ev) => {
+        if (token !== sequenceToken) return;
+        if (ev.name === "word" || typeof ev.charIndex === "number") {
+          highlightWord(index, ev.charIndex, ev.charLength || 0);
+        }
+      };
+
+      utter.onend = finish;
+      utter.onerror = finish;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      sequenceActive = false;
+      sequenceToken += 1;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlights();
+      statusEl.textContent = `Durduruldu · ${PHRASES.length} kalıp`;
+    }
+
+    function playSequence(startIndex = 0) {
+      stopSpeech();
+      sequenceActive = true;
+      const token = sequenceToken;
+
+      const step = (idx) => {
+        if (!sequenceActive || token !== sequenceToken) return;
+        if (idx >= PHRASES.length) {
+          sequenceActive = false;
+          clearHighlights();
+          statusEl.textContent = "Tamamlandı · Tüm kalıplar okundu";
+          return;
+        }
+        speakPhrase(idx, token, () => {
+          if (!sequenceActive || token !== sequenceToken) return;
+          setTimeout(() => step(idx + 1), 350);
+        });
+      };
+
+      step(startIndex);
+    }
+
+    function renderCards() {
+      cardsContainer.innerHTML = PHRASES.map((p, idx) => {
+        const wordsHtml = p.tr
+          .split(/\s+/)
+          .map(w => `<span class="word-token">${w}</span>`)
+          .join(" ");
+        return `
+          <article class="card" data-index="${idx}">
+            <div>
+              <div class="tr-phrase">${wordsHtml}</div>
+              <div class="en-phrase">${p.en}</div>
+            </div>
+            <button type="button" class="btn" data-speak="${idx}">🔊 Dinle</button>
+          </article>
+        `;
+      }).join("");
+
+      cardsContainer.querySelectorAll("[data-speak]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-speak"));
+          stopSpeech();
+          sequenceToken += 1;
+          speakPhrase(idx, sequenceToken, () => {
+            clearHighlights();
+            statusEl.textContent = `Hazır · ${PHRASES.length} kalıp`;
+          });
+        });
+      });
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = QUIZ.map((item, qIdx) => `
+        <div class="q-item">
+          <p>${currentLang === "tr" ? item.qTr : item.qEn}</p>
+          <div class="opts">
+            ${item.options.map(opt => `<button type="button" class="btn" data-q="${qIdx}" data-opt="${opt}">${opt}</button>`).join("")}
+          </div>
+          <div class="q-feedback" id="qfb-${qIdx}"></div>
+        </div>
+      `).join("");
+
+      quizContainer.querySelectorAll("[data-q]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-q"));
+          const chosen = btn.getAttribute("data-opt");
+          const ok = chosen === QUIZ[qIdx].answer;
+          const fb = document.querySelector(`#qfb-${qIdx}`);
+          fb.style.color = ok ? "#176b4a" : "#b91c1c";
+          fb.textContent = ok
+            ? (currentLang === "tr" ? "Doğru!" : "Correct!")
+            : (currentLang === "tr" ? `Tekrar dene (Doğru: ${QUIZ[qIdx].answer})` : `Try again (Answer: ${QUIZ[qIdx].answer})`);
+        });
+      });
+    }
+
+    playSeqBtn.addEventListener("click", () => playSequence(0));
+    stopSeqBtn.addEventListener("click", stopSpeech);
+
+    document.querySelector("#btnTR").addEventListener("click", () => {
+      currentLang = "tr";
+      document.querySelector("#btnTR").setAttribute("aria-pressed", "true");
+      document.querySelector("#btnEN").setAttribute("aria-pressed", "false");
+      renderQuiz();
+    });
+
+    document.querySelector("#btnEN").addEventListener("click", () => {
+      currentLang = "en";
+      document.querySelector("#btnEN").setAttribute("aria-pressed", "true");
+      document.querySelector("#btnTR").setAttribute("aria-pressed", "false");
+      renderQuiz();
+    });
+
+    const completeBtn = document.querySelector("#completeBtn");
+    const STORAGE_KEY = "turkce_ogreniyorum_done_selamlasma";
+    if (localStorage.getItem(STORAGE_KEY) === "1") {
+      completeBtn.textContent = "✓ Tamamlandı";
+    }
+    completeBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, "1");
+      completeBtn.textContent = "✓ Tamamlandı";
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    renderCards();
+    renderQuiz();
+  </script>
+</body>
+</html>
