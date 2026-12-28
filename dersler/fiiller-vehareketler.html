@@ -803,5 +803,21 @@
     renderCards();
     renderQuiz();
   </script>
+<script>
+(function () {
+  const videoSrc = '../medya/fiiller/getir.mp4';
+  const target = Array.from(document.querySelectorAll('section, article, div, li'))
+    .find(el => /getir/i.test(el.textContent) && el.querySelector('h1, h2, h3, h4, strong, .title, .badge, button'));
+  if (!target || target.querySelector('video')) return;
+
+  const box = document.createElement('div');
+  box.style.margin = '12px 0';
+  box.innerHTML = `
+    <video src="${videoSrc}" controls autoplay loop muted playsinline preload="metadata"
+      style="width:100%;max-width:420px;border-radius:12px;display:block;margin:0 auto;background:#f5efe8;">
+    </video>`;
+  target.appendChild(box);
+})();
+</script>
 </body>
 </html>
