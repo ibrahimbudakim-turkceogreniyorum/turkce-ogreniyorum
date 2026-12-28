@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe8">
+  <meta name="description" content="Türkçe Öğreniyorum Adım 4: Hareket sahneleri ve Türkçe TTS öncelikli sıralı okuma ile temel fiiller.">
+  <title>Adım 4 · Fiiller ve Hareketler — Türkçe Öğreniyorum</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5efe8;
+      --surface: #fbf7f2;
+      --ink: #2b241f;
+      --muted: #6f6259;
+      --accent: #c87d63;
+      --accent-dark: #a9634b;
+      --green: #176b4a;
+      --green-soft: #e4f4ec;
+      --line: #e6dcd2;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f8f3ed 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .hero {
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero .eyebrow { opacity: 0.9; font-size: 14px; font-weight: 700; }
+    .hero h1 { margin: 6px 0 6px; font-size: clamp(26px, 4.5vw, 38px); }
+    .hero p { margin: 0; opacity: 0.95; }
+
+    .box, .sequence-bar, .quiz {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .pill-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .sequence-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 10px 24px rgba(43, 36, 31, 0.08);
+    }
+
+    .sequence-controls, .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-control, .range-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+
+    .select-control select {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      max-width: 190px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .status {
+      font-size: 14px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 86px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.is-playing {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 107, 74, 0.16);
+    }
+
+    .scene-slot {
+      aspect-ratio: 9 / 12;
+      border-radius: 14px;
+      border: 1px dashed #d8c8b8;
+      background: linear-gradient(180deg, #f3ebe2 0%, #eadfd3 100%);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .scene-emoji {
+      font-size: 56px;
+      line-height: 1.1;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .scene-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .tr-phrase {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-right: 2px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .word-token.is-word-active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .en-phrase { color: var(--muted); font-size: 14px; }
+    .example-line { color: var(--accent-dark); font-size: 13px; font-weight: 700; margin-top: 6px; }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .q-item { margin-bottom: 14px; }
+    .q-item p { margin: 0 0 8px; font-weight: 700; }
+    .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-feedback { font-size: 14px; font-weight: 700; margin-top: 6px; min-height: 20px; }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .nav-link.next {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="nav-group">
+        <a class="back-link" href="../index.html">← Ana sayfa</a>
+        <a class="back-link" href="nesneler-ve-isaret.html">Adım 3: Nesneler</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Dil">
+        <button type="button" id="btnTR" aria-pressed="true">TR</button>
+        <button type="button" id="btnEN" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Adım 4 · Lesson 4</div>
+      <h1>Fiiller ve Hareketler</h1>
+      <p>Önce hareketi gör, sonra Türkçe ses sentezi (TTS) ile kelime vurgusunu takip ederek yüksek sesle tekrarla.</p>
+    </section>
+
+    <section class="box">
+      <h2 style="margin:0 0 8px;font-size:19px;">Nasıl Öğreneceğiz?</h2>
+      <ul style="margin:0;padding-left:20px;">
+        <li>Bu sayfa <strong>TTS (tarayıcı Türkçe ses sentezi) öncelikli</strong> çalışır; hızı ve varsa sistemdeki Türkçe sesi üst çubuktan seçebilirsin.</li>
+        <li>Üstteki fiil haplarına basarak doğrudan o sahneye atlayabilir veya <strong>Sıralı Oku</strong> ile baştan sona dinleyebilirsin.</li>
+        <li>İleride kendi MP3 kayıtlarını eklersen, bu sayfa yedek mantığını (<code>sesler/fiiller/</code> varsa dene, yoksa TTS'e düş) örnek gösterir.</li>
+      </ul>
+    </section>
+
+    <nav class="pill-strip" id="pillStrip" aria-label="Fiil ilerleme şeridi"></nav>
+
+    <section class="sequence-bar" aria-label="Sıralı okuma ve TTS kontrolü">
+      <div class="sequence-controls">
+        <button type="button" class="btn primary" id="playSequenceBtn">▶ Sıralı Oku</button>
+        <button type="button" class="btn danger" id="stopSequenceBtn">⏹ Durdur</button>
+      </div>
+      <div class="tts-controls">
+        <label class="select-control" for="voiceSelect">
+          <span>Ses:</span>
+          <select id="voiceSelect"><option value="">Varsayılan TR (TTS)</option></select>
+        </label>
+        <label class="range-wrap" for="rateRange">
+          <span>Hız:</span>
+          <input id="rateRange" type="range" min="0.7" max="1.15" step="0.05" value="0.88">
+          <span id="rateValue">0.88x</span>
+        </label>
+      </div>
+      <div class="status" id="sequenceStatus">TTS Hazır · 6 fiil</div>
+    </section>
+
+    <section class="cards" id="cardsContainer"></section>
+
+    <section class="quiz">
+      <h2 style="margin:0 0 12px;font-size:19px;">Kendini kontrol et (3 soru)</h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div class="footer-nav">
+      <button type="button" class="btn" id="completeBtn">✓ Dersi tamamladım</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="nav-link" href="nesneler-ve-isaret.html">← Adım 3: Nesneler</a>
+        <a class="nav-link next" href="../index.html">Rotaya dön →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VERBS = [
+      {
+        slug: "getir",
+        verb: "Getir",
+        badge: "Yakına hareket",
+        emoji: "🫴",
+        phrase: "Çayı masaya getir.",
+        en: "Bring the tea to the table.",
+        noteTr: "Örnek: Lütfen bir bardak çay getir.",
+        noteEn: "Example: Please bring a glass of tea."
+      },
+      {
+        slug: "gotur",
+        verb: "Götür",
+        badge: "Uzağa hareket",
+        emoji: "🚶",
+        phrase: "Kitabı odaya götür.",
+        en: "Take the book to the room.",
+        noteTr: "Örnek: Bu dosyayı masaya götür.",
+        noteEn: "Example: Take this file to the desk."
+      },
+      {
+        slug: "koy",
+        verb: "Koy",
+        badge: "Yerleştirme",
+        emoji: "📥",
+        phrase: "Kalemi defterin üstüne koy.",
+        en: "Put the pen on the notebook.",
+        noteTr: "Örnek: Anahtarı buraya koy.",
+        noteEn: "Example: Put the key here."
+      },
+      {
+        slug: "cikar",
+        verb: "Çıkar",
+        badge: "Dışarı alma",
+        emoji: "📤",
+        phrase: "Kutuyu dışarı çıkar.",
+        en: "Take the box out.",
+        noteTr: "Örnek: Gözlüğü kılıfından çıkar.",
+        noteEn: "Example: Take the glasses out of the case."
+      },
+      {
+        slug: "at",
+        verb: "At",
+        badge: "Fırlatma / bırakma",
+        emoji: "🎯",
+        phrase: "Topu dikkatlice at.",
+        en: "Throw the ball carefully.",
+        noteTr: "Örnek: Kağıdı sepete at.",
+        noteEn: "Example: Toss the paper into the basket."
+      },
+      {
+        slug: "tut",
+        verb: "Tut",
+        badge: "Sabitleme",
+        emoji: "🤝",
+        phrase: "Kapıyı biraz tut.",
+        en: "Hold the door for a moment.",
+        noteTr: "Örnek: Şemsiyeyi sıkı tut.",
+        noteEn: "Example: Hold the umbrella tight."
+      }
+    ];
+
+    const QUIZ = [
+      {
+        qTr: "1. Bir şeyi konuşanın olduğu yere doğru taşımak hangi fiildir?",
+        qEn: "1. Which verb means moving something toward the speaker?",
+        options: ["Getir", "Götür", "Çıkar"],
+        answer: "Getir"
+      },
+      {
+        qTr: "2. 'Put the pen on the notebook.' cümlesindeki temel fiil hangisidir?",
+        qEn: "2. Which verb matches 'Put the pen on the notebook.'?",
+        options: ["Tut", "Koy", "At"],
+        answer: "Koy"
+      },
+      {
+        qTr: "3. Kutuyu içinden alıp dışarı almak için hangisi söylenir?",
+        qEn: "3. Which verb fits taking a box out?",
+        options: ["Çıkar", "Getir", "Tut"],
+        answer: "Çıkar"
+      }
+    ];
+
+    const cardsContainer = document.querySelector("#cardsContainer");
+    const pillStrip = document.querySelector("#pillStrip");
+    const quizContainer = document.querySelector("#quizContainer");
+    const voiceSelect = document.querySelector("#voiceSelect");
+    const rateRange = document.querySelector("#rateRange");
+    const rateValue = document.querySelector("#rateValue");
+    const statusEl = document.querySelector("#sequenceStatus");
+    const playSeqBtn = document.querySelector("#playSequenceBtn");
+    const stopSeqBtn = document.querySelector("#stopSequenceBtn");
+
+    let currentLang = "tr";
+    let sequenceActive = false;
+    let sequenceToken = 0;
+    let fallbackTimer = null;
+    let activeAudio = null;
+    let voicesCache = [];
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voicesCache = window.speechSynthesis.getVoices() || [];
+      const currentVal = voiceSelect.value;
+      const trVoices = voicesCache.filter(v => (v.lang || "").toLowerCase().startsWith("tr"));
+      const pool = trVoices.length ? trVoices : voicesCache;
+
+      voiceSelect.innerHTML = `<option value="">Varsayılan TR (TTS)</option>` + pool
+        .map((v, i) => `<option value="${encodeURIComponent(v.name)}">${v.name} (${v.lang || "tr"})</option>`)
+        .join("");
+
+      if (currentVal) voiceSelect.value = currentVal;
+    }
+
+    function pickSelectedVoice() {
+      const selectedName = voiceSelect.value ? decodeURIComponent(voiceSelect.value) : "";
+      if (selectedName) {
+        const match = voicesCache.find(v => v.name === selectedName);
+        if (match) return match;
+      }
+      return voicesCache.find(v => (v.lang || "").toLowerCase().startsWith("tr")) || null;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll(".card.is-playing").forEach(el => el.classList.remove("is-playing"));
+      document.querySelectorAll(".pill-btn.is-active").forEach(el => el.classList.remove("is-active"));
+      document.querySelectorAll(".word-token.is-word-active").forEach(el => el.classList.remove("is-word-active"));
+    }
+
+    function highlightWordByIndex(cardIndex, wordIdx) {
+      const card = cardsContainer.querySelector(`.card[data-index="${cardIndex}"]`);
+      if (!card) return;
+      const tokens = [...card.querySelectorAll(".word-token")];
+      tokens.forEach(t => t.classList.remove("is-word-active"));
+      if (tokens[wordIdx]) tokens[wordIdx].classList.add("is-word-active");
+    }
+
+    function highlightByChar(cardIndex, charIndex) {
+      const card = cardsContainer.querySelector(`.card[data-index="${cardIndex}"]`);
+      if (!card) return;
+      const tokens = [...card.querySelectorAll(".word-token")];
+      tokens.forEach(t => t.classList.remove("is-word-active"));
+
+      let cursor = 0;
+      for (const t of tokens) {
+        const text = t.textContent || "";
+        const start = cursor;
+        const end = start + text.length;
+        if (charIndex >= start && charIndex < end) {
+          t.classList.add("is-word-active");
+          return;
+        }
+        cursor = end + 1;
+      }
+    }
+
+    function startWordFallbackTimer(item, index, token) {
+      const words = item.phrase.split(/\s+/);
+      const rate = Number(rateRange.value) || 0.88;
+      const stepMs = Math.max(260, Math.round(440 / rate));
+      let i = 0;
+      highlightWordByIndex(index, 0);
+      fallbackTimer = setInterval(() => {
+        if (token !== sequenceToken) return;
+        i += 1;
+        if (i >= words.length) {
+          clearInterval(fallbackTimer);
+          fallbackTimer = null;
+          return;
+        }
+        highlightWordByIndex(index, i);
+      }, stepMs);
+    }
+
+    function speakWithTts(item, index, token, onDone) {
+      if (!("speechSynthesis" in window)) {
+        statusEl.textContent = "Tarayıcı TTS desteklemiyor.";
+        setTimeout(() => { if (token === sequenceToken) onDone(); }, 950);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const textToRead = `${item.verb}. ${item.phrase}`;
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = "tr-TR";
+      utter.rate = Number(rateRange.value) || 0.88;
+      const chosenVoice = pickSelectedVoice();
+      if (chosenVoice) utter.voice = chosenVoice;
+
+      let gotBoundary = false;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (fallbackTimer) {
+          clearInterval(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (token === sequenceToken) onDone();
+      };
+
+      utter.onboundary = (ev) => {
+        if (token !== sequenceToken) return;
+        if (ev.name === "word" || typeof ev.charIndex === "number") {
+          gotBoundary = true;
+          const prefixLen = item.verb.length + 2;
+          const phraseChar = Math.max(0, ev.charIndex - prefixLen);
+          highlightByChar(index, phraseChar);
+        }
+      };
+
+      utter.onend = finish;
+      utter.onerror = finish;
+
+      window.speechSynthesis.speak(utter);
+      setTimeout(() => {
+        if (!finished && !gotBoundary && token === sequenceToken) {
+          startWordFallbackTimer(item, index, token);
+        }
+      }, 180);
+    }
+
+    function speakVerb(index, token, onDone) {
+      const item = VERBS[index];
+      clearHighlights();
+
+      const card = cardsContainer.querySelector(`.card[data-index="${index}"]`);
+      const pill = pillStrip.querySelector(`.pill-btn[data-index="${index}"]`);
+      if (card) {
+        card.classList.add("is-playing");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (pill) pill.classList.add("is-active");
+      statusEl.textContent = `TTS Okuyor: ${index + 1} / ${VERBS.length} · ${item.verb}`;
+
+      // İsteğe bağlı ikincil yedek: önce TTS okur; desteklenmezse MP3 dener.
+      if ("speechSynthesis" in window) {
+        speakWithTts(item, index, token, onDone);
+        return;
+      }
+
+      const audio = new Audio(`../sesler/fiiller/${item.slug}.mp3`);
+      activeAudio = audio;
+      audio.addEventListener("ended", () => {
+        activeAudio = null;
+        if (token === sequenceToken) onDone();
+      }, { once: true });
+      audio.addEventListener("error", () => {
+        activeAudio = null;
+        if (token === sequenceToken) onDone();
+      }, { once: true });
+      audio.play().catch(() => {
+        activeAudio = null;
+        if (token === sequenceToken) onDone();
+      });
+    }
+
+    function stopSpeech() {
+      sequenceActive = false;
+      sequenceToken += 1;
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlights();
+      statusEl.textContent = `Durduruldu · ${VERBS.length} fiil`;
+    }
+
+    function playSequence(startIndex = 0) {
+      stopSpeech();
+      sequenceActive = true;
+      const token = sequenceToken;
+
+      const step = (idx) => {
+        if (!sequenceActive || token !== sequenceToken) return;
+        if (idx >= VERBS.length) {
+          sequenceActive = false;
+          clearHighlights();
+          statusEl.textContent = "Tamamlandı · Tüm fiiller okundu";
+          return;
+        }
+        speakVerb(idx, token, () => {
+          if (!sequenceActive || token !== sequenceToken) return;
+          setTimeout(() => step(idx + 1), 380);
+        });
+      };
+
+      step(startIndex);
+    }
+
+    function renderPills() {
+      pillStrip.innerHTML = VERBS.map((v, idx) => `
+        <button type="button" class="pill-btn" data-index="${idx}">${idx + 1}. ${v.verb}</button>
+      `).join("");
+
+      pillStrip.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-index"));
+          stopSpeech();
+          sequenceToken += 1;
+          speakVerb(idx, sequenceToken, () => {
+            clearHighlights();
+            statusEl.textContent = `TTS Hazır · ${VERBS.length} fiil`;
+          });
+        });
+      });
+    }
+
+    function renderCards() {
+      cardsContainer.innerHTML = VERBS.map((item, idx) => {
+        const wordsHtml = item.phrase
+          .split(/\s+/)
+          .map(w => `<span class="word-token">${w}</span>`)
+          .join(" ");
+        return `
+          <article class="card" data-index="${idx}">
+            <div class="scene-slot" aria-hidden="true">
+              <div>
+                <span class="scene-emoji">${item.emoji}</span>
+                <span class="scene-badge">${item.badge}</span>
+              </div>
+            </div>
+            <div>
+              <div class="tr-phrase">${item.verb} — ${wordsHtml}</div>
+              <div class="en-phrase">${item.en}</div>
+              <div class="example-line">${currentLang === "tr" ? item.noteTr : item.noteEn}</div>
+            </div>
+            <div class="card-actions">
+              <span class="en-phrase">TTS Birincil</span>
+              <button type="button" class="btn" data-speak="${idx}">🔊 Dinle</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      cardsContainer.querySelectorAll("[data-speak]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-speak"));
+          stopSpeech();
+          sequenceToken += 1;
+          speakVerb(idx, sequenceToken, () => {
+            clearHighlights();
+            statusEl.textContent = `TTS Hazır · ${VERBS.length} fiil`;
+          });
+        });
+      });
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = QUIZ.map((item, qIdx) => `
+        <div class="q-item">
+          <p>${currentLang === "tr" ? item.qTr : item.qEn}</p>
+          <div class="opts">
+            ${item.options.map(opt => `<button type="button" class="btn" data-q="${qIdx}" data-opt="${opt}">${opt}</button>`).join("")}
+          </div>
+          <div class="q-feedback" id="qfb-${qIdx}"></div>
+        </div>
+      `).join("");
+
+      quizContainer.querySelectorAll("[data-q]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-q"));
+          const chosen = btn.getAttribute("data-opt");
+          const ok = chosen === QUIZ[qIdx].answer;
+          const fb = document.querySelector(`#qfb-${qIdx}`);
+          fb.style.color = ok ? "#176b4a" : "#b91c1c";
+          fb.textContent = ok
+            ? (currentLang === "tr" ? "Doğru!" : "Correct!")
+            : (currentLang === "tr" ? `Tekrar dene (Doğru: ${QUIZ[qIdx].answer})` : `Try again (Answer: ${QUIZ[qIdx].answer})`);
+        });
+      });
+    }
+
+    rateRange.addEventListener("input", () => {
+      rateValue.textContent = `${Number(rateRange.value).toFixed(2)}x`;
+    });
+
+    playSeqBtn.addEventListener("click", () => playSequence(0));
+    stopSeqBtn.addEventListener("click", stopSpeech);
+
+    document.querySelector("#btnTR").addEventListener("click", () => {
+      currentLang = "tr";
+      document.querySelector("#btnTR").setAttribute("aria-pressed", "true");
+      document.querySelector("#btnEN").setAttribute("aria-pressed", "false");
+      renderCards();
+      renderQuiz();
+    });
+
+    document.querySelector("#btnEN").addEventListener("click", () => {
+      currentLang = "en";
+      document.querySelector("#btnEN").setAttribute("aria-pressed", "true");
+      document.querySelector("#btnTR").setAttribute("aria-pressed", "false");
+      renderCards();
+      renderQuiz();
+    });
+
+    const completeBtn = document.querySelector("#completeBtn");
+    const STORAGE_KEY = "turkce_ogreniyorum_done_fiiller";
+    if (localStorage.getItem(STORAGE_KEY) === "1") {
+      completeBtn.textContent = "✓ Tamamlandı";
+    }
+    completeBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, "1");
+      completeBtn.textContent = "✓ Tamamlandı";
+    });
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    renderPills();
+    renderCards();
+    renderQuiz();
+  </script>
+</body>
+</html>
