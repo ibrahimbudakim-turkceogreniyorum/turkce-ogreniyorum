@@ -802,56 +802,6 @@
     renderPills();
     renderCards();
     renderQuiz();
-  </script>
-<script>
-(function () {
-  const videoSrc = '../medya/fiiller/getir.mp4';
-  if (document.getElementById('getirVideoBox')) return;
-
-  function placeGetirVideo() {
-    if (document.getElementById('getirVideoBox')) return true;
-
-    const candidates = Array.from(document.querySelectorAll('section, article, div, li'));
-    const getirCard = candidates.find(el => {
-      if (el.closest('#quiz, .quiz, footer') || el.id === 'getirVideoBox') return false;
-      const text = (el.innerText || '').trim();
-      const hasHeading = /(^|\n)\s*(1\.?\s*)?Getir\b/i.test(text);
-      const hasMediaSlot = el.querySelector('img, svg, .media, .thumb, .visual, .scene, .card-media, [class*="media"], [class*="visual"]');
-      return hasHeading && hasMediaSlot && text.length < 500;
-    });
-
-    const box = document.createElement('div');
-    box.id = 'getirVideoBox';
-    box.style.cssText = 'margin:12px auto;max-width:420px;';
-    box.innerHTML = `
-      <video src="${videoSrc}" controls autoplay loop muted playsinline preload="metadata"
-        style="width:100%;border-radius:12px;display:block;background:#f5efe8;">
-      </video>`;
-
-    if (getirCard) {
-      const slot = getirCard.querySelector('.media, .thumb, .visual, .scene, .card-media, [class*="media"], [class*="visual"]');
-      if (slot) {
-        slot.innerHTML = '';
-        slot.appendChild(box);
-      } else {
-        getirCard.prepend(box);
-      }
-      return true;
-    }
-
-    const pill = Array.from(document.querySelectorAll('button, a')).find(el => /1\.\s*Getir/i.test(el.textContent));
-    if (pill && pill.parentElement && pill.parentElement.nextElementSibling) {
-      pill.parentElement.nextElementSibling.prepend(box);
-      return true;
-    }
-    return false;
-  }
-
-  placeGetirVideo();
-  window.addEventListener('DOMContentLoaded', placeGetirVideo);
-  setTimeout(placeGetirVideo, 400);
-})();
-</script>
   <!-- Türkçe-İngilizce Zamir Kartları -->
 <section class="zamir-bolumu" aria-label="Türkçe-İngilizce Zamir Kartları">
   <h2>Türkçe - İngilizce Zamirler</h2>
