@@ -852,5 +852,115 @@
   setTimeout(placeGetirVideo, 400);
 })();
 </script>
+  <!-- Türkçe-İngilizce Zamir Kartları -->
+<section class="zamir-bolumu" aria-label="Türkçe-İngilizce Zamir Kartları">
+  <h2>Türkçe - İngilizce Zamirler</h2>
+  <div class="zamir-izgara">
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>Ben</strong>
+      <small>I</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Ben öğrenciyim.<br>
+        <span class="dil-kucuk">EN</span> I am a student.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>Sen</strong>
+      <small>You</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Sen naziksin.<br>
+        <span class="dil-kucuk">EN</span> You are kind.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>O (Erkek)</strong>
+      <small>He</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> O burada çalışıyor.<br>
+        <span class="dil-kucuk">EN</span> He works here.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>O (Kadın)</strong>
+      <small>She</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> O kitap okur.<br>
+        <span class="dil-kucuk">EN</span> She reads books.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>O (Cansız/Hayvan)</strong>
+      <small>It</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Hava bugün güneşli.<br>
+        <span class="dil-kucuk">EN</span> It is sunny today.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>Biz</strong>
+      <small>We</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Biz hazırız.<br>
+        <span class="dil-kucuk">EN</span> We are ready.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>Siz</strong>
+      <small>You</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Siz İzmit'te yaşıyorsunuz.<br>
+        <span class="dil-kucuk">EN</span> You live in Izmit.
+      </div>
+    </div>
+    <div class="zamir-kart">
+      <span class="dil">TR</span>
+      <strong>Onlar</strong>
+      <small>They</small>
+      <div class="cumle">
+        <span class="dil-kucuk">TR</span> Onlar Türkçe konuşuyor.<br>
+        <span class="dil-kucuk">EN</span> They speak Turkish.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CSS: Stil ve Tasarim -->
+<style>
+.zamir-bolumu {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  text-align: center;
+}
+.zamir-bolumu h2 { color: #1f2937; margin-bottom: 24px; }
+.zamir-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.zamir-kart {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.dil { font-size: 0.75rem; color: #6b7280; font-weight: bold; }
+.zamir-kart strong { font-size: 1.3rem; margin: 4px 0; }
+.zamir-kart small { color: #2563eb; font-weight: bold; margin-bottom: 8px; }
+.cumle { font-size: 0.85rem; color: #374151; background: #f3f4f6; padding: 8px; border-radius: 8px; text-align: left; width: 100%; box-sizing: border-box; }
+.dil-kucuk { font-size: 0.7rem; font-weight: bold; color: #4b5563; }
+</style>
 </body>
 </html>
